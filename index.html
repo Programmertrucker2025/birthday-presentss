@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Present</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 520px;
+    }
+
+    .cat {
+      font-size: 80px;
+      animation: bounce 1.5s infinite;
+    }
+
+    h1 {
+      color: #ff5c9d;
+      font-size: 24px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 17px;
+      border: none;
+      border-radius: 25px;
+      margin: 8px;
+      cursor: pointer;
+      background: #ff7eb9;
+      color: white;
+    }
+
+    .option {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      background: #fff0f6;
+      color: #ff4f93;
+      border: 2px solid #ffb6d5;
+    }
+
+    textarea {
+      width: 90%;
+      height: 80px;
+      border-radius: 15px;
+      border: 2px solid #ffb6d5;
+      padding: 10px;
+      font-size: 16px;
+      resize: none;
+    }
+
+    #noBtn, #question2No {
+      background: #ddd;
+      color: #555;
+      position: absolute;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="cat">🐱</div>
+    <h1 id="question">Privet! Bugun kayfiyatingiz yaxshimi? 😊</h1>
+
+    <div id="answers">
+      <button onclick="question2()">Ha 🥰</button>
+      <button id="noBtn">Yo'q 😅</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedGift = "";
+    let selectedDelivery = "";
+
+    function setQuestion(text, html) {
+      document.getElementById("question").innerHTML = text;
+      document.getElementById("answers").innerHTML = html;
+    }
+
+    function moveButton(button) {
+      button.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      button.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    }
+
+    const firstNo = document.getElementById("noBtn");
+    firstNo.addEventListener("mouseover", () => moveButton(firstNo));
+    firstNo.addEventListener("click", () => moveButton(firstNo));
+
+    function question2() {
+      setQuestion("Syurprizlarni yoqtirasizmi? 🎁", `
+        <button onclick="question3()">Ha 😍</button>
+        <button id="question2No">Yo'q 😅</button>
+      `);
+
+      const secondNo = document.getElementById("question2No");
+      secondNo.addEventListener("mouseover", () => moveButton(secondNo));
+      secondNo.addEventListener("click", () => moveButton(secondNo));
+    }
+
+    function question3() {
+      setQuestion("Qanday sovg'a xohlagan bo'lardingiz? 🎂", `
+        <button class="option" onclick="selectGift('Gullar')">🌹 Gullar</button>
+        <button class="option" onclick="selectGift('Kitoblar')">📚 Kitoblar</button>
+        <button class="option" onclick="selectGift('Joynamoz va Qur\\'on')">📖 Joynamoz va Qur'on</button>
+        <button class="option" onclick="selectGift('Fotoapparat')">📸 Fotoapparat</button>
+
+        <p>Yoki o'zingiz yozing:</p>
+        <textarea id="customGift" disabled placeholder="Avval sovg'a tanlang..."></textarea>
+        <br>
+        <button onclick="continueGift()">Davom etish ➜</button>
+      `);
+    }
+
+    function selectGift(gift) {
+      selectedGift = gift;
+      const box = document.getElementById("customGift");
+      box.disabled = false;
+      box.placeholder = gift + " haqida qo'shimcha ma'lumot yozing...";
+    }
+
+    function continueGift() {
+      if (selectedGift === "") {
+        alert("Iltimos, avval sovg'a tanlang 😊");
+        return;
+      }
+
+      delivery();
+    }
+
+    function delivery() {
+      selectedDelivery = "";
+
+      setQuestion("Sovg'ani qayerdan olib olasiz? 📦", `
+        <button class="option" onclick="selectDelivery('Yandex pochta')">🚕 Yandex pochta</button>
+        <button class="option" onclick="selectDelivery('Uzum Market')">🛍️ Uzum Market</button>
+        <button class="option" onclick="selectDelivery('Ozim olib olaman')">🙋‍♀️ O'zim olib olaman</button>
+
+        <p>Manzilingizni yozing:</p>
+        <textarea id="addressBox" placeholder="Manzil yoki olib olish joyi..."></textarea>
+        <br>
+        <button onclick="finishDelivery()">Yakunlash 💝</button>
+      `);
+    }
+
+    function selectDelivery(option) {
+      selectedDelivery = option;
+    }
+
+    function finishDelivery() {
+      const address = document.getElementById("addressBox").value;
+
+      if (selectedDelivery === "") {
+        alert("Iltimos, avval bitta variantni tanlang 😊");
+        return;
+      }
+
+      if (address.trim() === "") {
+        alert("Iltimos, manzilingizni yozing 📍");
+        return;
+      }
+
+      finalPage();
+    }
+
+    function finalPage() {
+  setQuestion("🎂 Tug'ilgan kuningizgacha qancha vaqt qolganini ko'ramiz 😊", `
+    
+    <div style="font-size:32px;margin-top:20px;" id="countdown">
+      Yuklanmoqda...
+    </div>
+
+    <p style="margin-top:20px;">
+      Syurpriz hali tayyorlanmoqda 🎁💕
+    </p>
+
+  `);
+
+  const birthday = new Date("2026-06-20T00:00:00").getTime();
+
+  const timer = setInterval(function() {
+
+    const now = new Date().getTime();
+    const distance = birthday - now;
+
+    if(distance <= 0) {
+
+      clearInterval(timer);
+
+      document.getElementById("countdown").innerHTML =
+      "🎉 TUG'ILGAN KUNINGIZ BILAN! 🎂💝";
+
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `
+      <div>📅 ${days} kun</div>
+      <div>⏰ ${hours} soat</div>
+      <div>🕒 ${minutes} daqiqa</div>
+      <div>⌛ ${seconds} soniya</div>
+      `;
+  }, 1000);
+}
+  </script>
+
+</body>
+</html>
